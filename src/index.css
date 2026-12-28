@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.slick-slide > div{
+    margin: 0 15px;
+}
+
+@media (max-width: 768px) {
+    .slick-slide > div {
+      margin: 0 8px;
+    }
+  }
+
+.review-slider .slick-slide > div {
+  margin: 0 10px;
+}
