@@ -1,5 +1,4 @@
 import React from "react";
-import logo from "../Images/logo1.jpeg";
 import { MdOutlineMailOutline } from "react-icons/md";
 import { MdLocalPhone } from "react-icons/md";
 import { GoClockFill } from "react-icons/go";
@@ -20,9 +19,9 @@ function Footer() {
               <div className="relative flex items-center justify-center">
                 <div className="flex items-center justify-center shadow-2xl  absolute -top-3 lg:-top-20 md:-top-24 h-12">
                   <img
-                    className="w-44 sm:w-52 lg:w-60  rounded-xl"
-                    src={logo}
-                    alt=""
+                    className="h-28 w-28 rounded-xl object-contain"
+                    src="/updatedlogo.jpeg"
+                    alt="Mr Book logo"
                   />
                 </div>
               </div>

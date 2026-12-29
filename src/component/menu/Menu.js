@@ -3,7 +3,6 @@ import { RxHamburgerMenu } from "react-icons/rx";
 import { MdInsertPhoto } from "react-icons/md";
 import { IoMdCart } from "react-icons/io";
 import { IoSearchOutline } from "react-icons/io5";
-import logo from "../../Images/logo1.jpeg";
 import { useNavigate } from "react-router-dom";
 
 function Menu() {
@@ -22,7 +21,7 @@ function Menu() {
       <div className="w-full block md:hidden bg-yellow-600 px-3 ">
         <div className="flex  py-3 justify-between">
           <Link to="/" className="flex gap-x-4">
-            <img src={logo} alt="" className="h-16 w-16 " />
+            <img src="/updatedlogo.jpeg" alt="Mr Book logo" className="h-16 w-16 object-contain" />
           </Link>
 
           <div className=" flex items-center gap-x-3">
@@ -53,7 +52,7 @@ function Menu() {
         <div className=" flex flex-row py-4 w-full justify-between  md:px-0  items-center">
           <div className="flex items-center text-center justify-center md:gap-x-20">
             <Link to="/" className="flex gap-x-4">
-              <img src={logo} alt="" className="h-14 w-16 rounded-2xl" />
+              <img src="/updatedlogo.jpeg" alt="Mr Book logo" className="h-16 w-16 rounded-xl object-contain" />
             </Link>
             <div className=" flex items-center gap-x-3">
               <h1 className="text-white text-3xl items-center text-center  font-bold">
