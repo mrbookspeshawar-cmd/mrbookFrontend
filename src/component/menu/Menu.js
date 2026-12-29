@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 import { RxHamburgerMenu } from "react-icons/rx";
-import { IoMdPerson } from "react-icons/io";
 import { MdInsertPhoto } from "react-icons/md";
 import { IoMdCart } from "react-icons/io";
 import { IoSearchOutline } from "react-icons/io5";
@@ -15,10 +14,6 @@ function Menu() {
 
   const gotoGallery = () => {
     navigate("/gallery");
-  };
-
-  const gotoProfile = () => {
-    navigate("/profile");
   };
 
   return (

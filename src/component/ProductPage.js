@@ -6,14 +6,12 @@ import "slick-carousel/slick/slick-theme.css";
 import { baseurl } from "./BaseURL/BaseURL";
 import review from "../Images/Group 30.png";
 import axios from "axios";
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import Footer from "./Footer";
 
 function ProductPage() {
   const [filteredSaleCards, setFilteredSaleCards] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("English books");
-  const [loading, setLoading] = useState(false);
-  const [newArrival, setNewArrival] = useState([]);
 
   // React Query queries for each category
   const englishQuery = useQuery({
@@ -136,8 +134,6 @@ function ProductPage() {
     },
     keepPreviousData: true,
   });
-  const BaseURl = baseurl;
-
   const newArrivalQuery = useQuery({
     queryKey: ["newArrival"],
     queryFn: async () => {
@@ -155,7 +151,7 @@ function ProductPage() {
     ) {
       setFilteredSaleCards(englishQuery.data);
     }
-  }, [englishQuery.data]);
+  }, [englishQuery.data, filteredSaleCards]);
 
   const navigate = useNavigate();
 

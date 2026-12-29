@@ -79,7 +79,7 @@ function GalleryBook() {
         <h1 className='text-2xl pb-10 font-bold'>Related Images</h1>
         <div className='w-full gap-x-7 gap-y-4 grid md:grid-cols-2 lg:grid-cols-4'>
           {relatedImages.slice(0, 8)?.map((image, index) => (
-            <img key={index} onClick={() => specificBook(image._id)} src={image.url} className='cursor-pointer rounded-xl h-64 w-72' alt={`Related Image ${index + 1}`} />
+            <img key={index} onClick={() => specificBook(image._id)} src={image.url} className='cursor-pointer rounded-xl h-64 w-72' alt={`Related item ${index + 1}`} />
           ))}
         </div>
       </div>

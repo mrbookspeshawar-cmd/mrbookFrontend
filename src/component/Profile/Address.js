@@ -1,6 +1,5 @@
 import React, {useState, useEffect} from "react";
 import Menu from "../menu/Menu";
-import Delete from "../../Images/delte icon.png";
 import edit from "../../Images/edit icon.png"
 import { Link } from "react-router-dom";
 import axios from "axios";

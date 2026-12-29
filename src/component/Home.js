@@ -3,7 +3,6 @@ import Menu from "../component/menu/Menu";
 import { useNavigate } from "react-router-dom";
 import Footer from "./Footer";
 
-import ReviewSlider from "./ReviewSlider";
 import BackgroundVideo from "./BackgroundVideo";
 import { baseurl } from "./BaseURL/BaseURL";
 import Slider from "react-slick";
@@ -22,9 +21,7 @@ import { trackPageView } from "../lib/fbPixel";
 
 function Home() {
   const saleSliderRef = useRef(null);
-  const eventslider = useRef(null);
   const newArrivalSliderRef = useRef(null);
-  const bestSellerSliderRef = useRef(null);
   const navigate = useNavigate();
   // Data will be managed by React Query
 
@@ -40,21 +37,6 @@ function Home() {
     queryKey: ["saleCard"],
     queryFn: async () => {
       const { data } = await axios.get(`${BaseURl}/getSaleCard`, {
-        headers: { "Cache-Control": "no-cache" },
-      });
-      return data?.data || [];
-    },
-    staleTime: 5 * 60 * 1000,
-    retry: 2,
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: true,
-    refetchOnMount: true,
-  });
-
-  const eventsQuery = useQuery({
-    queryKey: ["eventCards"],
-    queryFn: async () => {
-      const { data } = await axios.get(`${BaseURl}/geteventcard`, {
         headers: { "Cache-Control": "no-cache" },
       });
       return data?.data || [];
@@ -140,10 +122,6 @@ function Home() {
 
   const gotoCard = (id) => {
     navigate(`/buyTittle/${id}`);
-  };
-
-  const eventCard = (id) => {
-    navigate(`/events/${id}`);
   };
 
   const ArrivalTittle = (id) => {

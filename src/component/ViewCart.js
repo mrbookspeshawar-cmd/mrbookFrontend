@@ -38,8 +38,6 @@ function ViewCart() {
   // Base subtotal without delivery
   const {
     data: baseSubtotal = 0,
-    isLoading: baseLoading,
-    isError: baseError,
   } = useQuery({
     queryKey: ["baseSubtotal"],
     queryFn: async () => {

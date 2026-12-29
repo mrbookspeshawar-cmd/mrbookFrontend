@@ -38,7 +38,7 @@ function Search() {
             <div className="absolute h-full inset-0 z-50 flex items-center justify-center bg-black bg-opacity-25">
                 <div className="bg-white overflow-y-auto h-full  w-[700px] p-4 rounded-lg shadow-lg">
                     <div className="flex w-full justify-between pb-8 gap-x-10">
-                        <h1></h1>
+                        <span aria-hidden="true"></span>
                         <h1 className="text-2xl font-bold text-yellow-600">Search Our site</h1>
                         <IoCloseSharp className="text-2xl cursor-pointer" onClick={() => navigate('/')}/>
                     </div>

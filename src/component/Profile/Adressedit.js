@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from "react";
+import React, {useState} from "react";
 import Menu from "../menu/Menu";
 // import Delete from "../../Images/delte icon.png";
 // import edit from "../../Images/edit icon.png"

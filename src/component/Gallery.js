@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import Menu from './menu/Menu';
 import Footer from './Footer';
-import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { baseurl } from './BaseURL/BaseURL';
 
 function Gallery() {
-  const navigate = useNavigate();
   const [galleryData, setGalleryData] = useState([]);
   const [fullscreenImage, setFullscreenImage] = useState(null);
 
@@ -41,10 +39,6 @@ function Gallery() {
 
   const handleCloseFullscreen = () => {
     setFullscreenImage(null);
-  };
-
-  const specificBook = (id) => {
-    navigate(`/galleryBook/${id}`);
   };
 
   return (
