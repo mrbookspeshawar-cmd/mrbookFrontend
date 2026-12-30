@@ -11,6 +11,7 @@ import Menu from "../component/menu/Menu"
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { baseurl } from './BaseURL/BaseURL';
+import { getDeliveryCharge } from './deliveryPolicy';
 
 
 function Eventtitle() {
@@ -116,7 +117,11 @@ function Eventtitle() {
                 <h1 className="text-gray-600 block lg:hidden font-semibold line-through">Rs {Data.price}</h1>
               </div>
               <div>
-                <h1>Rs 300 Delivery charges</h1>
+                <h1>
+                  {getDeliveryCharge(Data?.salePrice || Data?.price || 0) === 0
+                    ? 'Free delivery'
+                    : 'Rs 250 Delivery charges'}
+                </h1>
               </div>
               <hr className="w-1/2" />
             </div>

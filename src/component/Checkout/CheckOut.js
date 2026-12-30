@@ -4,6 +4,11 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { baseurl } from "../BaseURL/BaseURL";
 import { trackPurchase } from "../../lib/fbPixel";
+import {
+  DELIVERY_CHARGE,
+  FREE_DELIVERY_THRESHOLD,
+  getDeliveryCharge,
+} from "../deliveryPolicy";
 
 function CheckOut() {
   const navigate = useNavigate();
@@ -84,6 +89,16 @@ function CheckOut() {
     setLoadingConfirm(true);
     try {
       const token = localStorage.getItem("token");
+      const baseSubtotal = (cartItems || []).reduce(
+        (sum, item) =>
+          sum +
+          (item.subtotal ||
+            (item.price
+              ? item.price * (item.cartQuantity || item.quantity || 1)
+              : 0)),
+        0
+      );
+      const orderTotal = baseSubtotal + getDeliveryCharge(baseSubtotal);
 
       const data = {
         name: formData.name,
@@ -93,7 +108,7 @@ function CheckOut() {
         city: formData.city,
         state: formData.state,
         zipcode: formData.postalCode,
-        subtotal: formData.subtotal,
+        subtotal: orderTotal,
       };
 
       if (token) {
@@ -379,7 +394,7 @@ function CheckOut() {
                           : 0)),
                     0
                   );
-                  return base >= 3000 ? `Free` : `Rs 200`;
+                  return base > FREE_DELIVERY_THRESHOLD ? `Free` : `Rs ${DELIVERY_CHARGE}`;
                 })()}
               </div>
             </div>
@@ -396,7 +411,7 @@ function CheckOut() {
                           : 0)),
                     0
                   );
-                  const delivery = base >= 3000 ? 0 : 200;
+                  const delivery = getDeliveryCharge(base);
                   return `${base + delivery} Rs`;
                 })()}
               </div>

@@ -13,6 +13,7 @@ import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
 import { baseurl } from "./BaseURL/BaseURL";
 import { trackAddToCart, trackInitiateCheckout } from "../lib/fbPixel";
+import { getDeliveryCharge } from "./deliveryPolicy";
 
 function BuyTittle({ model = "card" }) {
   const [activeSection, setActiveSection] = useState("description");
@@ -104,7 +105,7 @@ function BuyTittle({ model = "card" }) {
       localStorage.setItem("checkoutProductIds", JSON.stringify(checkoutIds));
       // compute subtotal including delivery
       const base = guestCart.reduce((s, it) => s + it.subtotal, 0);
-      const delivery = base >= 3000 ? 0 : 200;
+      const delivery = getDeliveryCharge(base);
       localStorage.setItem("subtotal", String(base + delivery));
       navigate("/viewCart");
     } catch (error) {
@@ -210,7 +211,11 @@ function BuyTittle({ model = "card" }) {
                 </h1>
               </div>
               <div>
-                <h1>Rs 200 Delivery charges</h1>
+                <h1>
+                  {getDeliveryCharge((Data?.salePrice || Data?.price || 0) * (add || 1)) === 0
+                    ? "Free delivery"
+                    : "Rs 250 Delivery charges"}
+                </h1>
               </div>
               <hr className="w-1/2" />
             </div>
@@ -280,7 +285,7 @@ function BuyTittle({ model = "card" }) {
                       JSON.stringify(ids)
                     );
                     const base = guest.reduce((s, it) => s + it.subtotal, 0);
-                    const delivery = base >= 3000 ? 0 : 200;
+                    const delivery = getDeliveryCharge(base);
                     localStorage.setItem("subtotal", String(base + delivery));
                   }
                   // Track InitiateCheckout for BUY NOW flow
@@ -289,7 +294,7 @@ function BuyTittle({ model = "card" }) {
                       JSON.parse(localStorage.getItem("guestCart")) || [];
                     const productIds = guest.map((g) => g.productId || id);
                     const base = guest.reduce((s, it) => s + (it.subtotal || 0), 0);
-                    const delivery = base >= 3000 ? 0 : 200;
+                    const delivery = getDeliveryCharge(base);
                     const total = base + delivery;
                     trackInitiateCheckout({
                       content_ids: productIds,

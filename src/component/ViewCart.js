@@ -7,6 +7,11 @@ import axios from "axios";
 import { baseurl } from "./BaseURL/BaseURL";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { trackInitiateCheckout } from "../lib/fbPixel";
+import {
+  DELIVERY_CHARGE,
+  FREE_DELIVERY_THRESHOLD,
+  getDeliveryCharge,
+} from "./deliveryPolicy";
 
 function ViewCart() {
   const navigate = useNavigate();
@@ -56,7 +61,7 @@ function ViewCart() {
     : guestCartState.reduce((s, it) => s + (it.subtotal || 0), 0);
 
   const deliveryCharge = (isAuthenticated ? !cartLoading && !cartError : true)
-    ? (baseFromCart >= 3000 ? 0 : 200)
+    ? getDeliveryCharge(baseFromCart)
     : 0;
 
   const computedTotal = (isAuthenticated ? !cartLoading && !cartError : true)
@@ -153,7 +158,7 @@ function ViewCart() {
       const productIds = guestCartState.map((it) => it.productId);
       localStorage.setItem("checkoutProductIds", JSON.stringify(productIds));
       const base = guestCartState.reduce((s, it) => s + it.subtotal, 0);
-      const delivery = base >= 3000 ? 0 : 200;
+      const delivery = getDeliveryCharge(base);
       localStorage.setItem("subtotal", String(base + delivery));
     }
 
@@ -180,7 +185,7 @@ function ViewCart() {
   React.useEffect(() => {
     if (!isAuthenticated) {
       const base = guestCartState.reduce((s, it) => s + it.subtotal, 0);
-      const delivery = base >= 3000 ? 0 : 200;
+      const delivery = getDeliveryCharge(base);
       localStorage.setItem("subtotal", String(base + delivery));
     }
   }, [guestCartState, isAuthenticated]);
@@ -270,7 +275,7 @@ function ViewCart() {
 
       <div className="flex justify-center items-center py-3">
         <h1 className="font-bold text-xl px-8 text-red-600 ">
-          IF CHARGES EXCEED RS 3000 DELIVERY WILL BE FREE
+          IF CHARGES EXCEED RS {FREE_DELIVERY_THRESHOLD} DELIVERY WILL BE FREE
         </h1>
       </div>
 
@@ -324,8 +329,8 @@ function ViewCart() {
             <h1>Delivery charges</h1>
             <h1>
               {isAuthenticated
-                ? (cartLoading ? "..." : cartError ? "-" : (baseFromCart >= 3000 ? "Free" : "Rs 200"))
-                : (baseFromCart >= 3000 ? "Free" : "Rs 200")}
+                ? (cartLoading ? "..." : cartError ? "-" : (baseFromCart > FREE_DELIVERY_THRESHOLD ? "Free" : `Rs ${DELIVERY_CHARGE}`))
+                : (baseFromCart > FREE_DELIVERY_THRESHOLD ? "Free" : `Rs ${DELIVERY_CHARGE}`)}
             </h1>
           </div>
 
